@@ -4,7 +4,6 @@ from local_code.base_class.dataset import dataset
 
 class Dataset_Loader_TextCls(dataset):
     def __init__(self, data_root_path=None, glove_util=None, max_len=200, dName="TextClassification", dDescription="RNN Text Classification Dataset"):
-        # Manual assignment to avoid super() module conflict
         self.dataset_name = dName
         self.dataset_descrition = dDescription 
         self.data = None

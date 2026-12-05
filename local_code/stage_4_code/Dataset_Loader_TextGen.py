@@ -6,7 +6,6 @@ from local_code.base_class.dataset import dataset
 
 class Dataset_Loader_TextGen(dataset):
     def __init__(self, file_path=None, glove_util=None, max_len=30, dName="TextGeneration", dDescription="RNN Joke Generation Dataset"):
-        # Manual assignment
         self.dataset_name = dName
         self.dataset_descrition = dDescription
         self.data = None
