@@ -1,5 +1,6 @@
 from local_code.base_class.evaluate import evaluate
-from sklearn.metrics import accuracy_score, f1_score
+from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
+
 
 class Evaluate_GCN(evaluate):
     def __init__(self, eName="GCN_Evaluate", eDescription="Node Classification Metrics"):
@@ -8,11 +9,14 @@ class Evaluate_GCN(evaluate):
         self.data = None
 
     def evaluate(self, preds, labels):
-        # Calculate Accuracy and F1-score
         acc = accuracy_score(labels, preds)
-        f1 = f1_score(labels, preds, average='macro')
-        
+        precision = precision_score(labels, preds, average='macro', zero_division=0)
+        recall = recall_score(labels, preds, average='macro', zero_division=0)
+        f1 = f1_score(labels, preds, average='macro', zero_division=0)
+
         return {
             'accuracy': float(acc),
-            'f1': float(f1)
+            'precision': float(precision),
+            'recall': float(recall),
+            'f1': float(f1),
         }
